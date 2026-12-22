@@ -1,0 +1,21 @@
+---
+import { BookUser, CarFront, FileBadge, GraduationCap, HandHeart, IdCard, Map, PlugZap, Store, TrainFront, UsersRound } from 'lucide-astro';
+
+const icons = {
+  'certificates': FileBadge,
+  'identity-documents': IdCard,
+  'ration-card': UsersRound,
+  'passport': BookUser,
+  'land-records': Map,
+  'pension-schemes': HandHeart,
+  'driving-licence': CarFront,
+  'utility-services': PlugZap,
+  'education-employment': GraduationCap,
+  'business-services': Store,
+  'travel-booking': TrainFront,
+} as const;
+
+const { category } = Astro.props as { category: string };
+const Icon = icons[category as keyof typeof icons] ?? FileBadge;
+---
+<span class="service-icon" aria-hidden="true"><Icon size={25} stroke-width={1.8} /></span>
