@@ -70,3 +70,7 @@ p{line-height:1.75}.desktop-nav,.btn,.text-link{font-weight:600}.eyebrow,.locati
 /* Give the dark footer's logo its own light surface for contrast. */
 .footer-brand img{background:#f8f6f0;border-radius:6px}
 .top-location{display:inline-flex;align-items:center;gap:7px}
+.trust-location{display:flex;align-items:center;gap:6px}
+.brand img{width:64px;height:64px}
+@media(max-width:600px){.brand img{width:54px;height:54px}}
+@media(max-width:360px){.brand img{width:48px;height:48px}}
