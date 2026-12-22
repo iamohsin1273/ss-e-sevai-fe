@@ -1,0 +1,43 @@
+---
+const { ta = false } = Astro.props;
+---
+<div class="service-scene" aria-hidden="true">
+  <div class="scene-topline"><span>S S E-SEVAI CENTRE</span><span>✳ &nbsp;{ta ? 'உங்களுக்காக' : 'HERE FOR YOU'}</span></div>
+  <svg class="scene-illustration" viewBox="0 0 560 430" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M42 390V164C42 83 110 28 190 28H369C449 28 518 83 518 164V390H42Z" fill="#D7EAE0"/>
+    <path d="M65 389V165C65 96 121 51 190 51H369C438 51 495 96 495 165V389" stroke="#ADCFC0" stroke-width="1.5"/>
+    <path d="M89 95H161M89 104H136M406 96H467M429 105H467" stroke="#A9CDBD" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="456" cy="146" r="28" fill="#F5C984"/>
+    <path d="M456 132V160M442 146H470M446 136L466 156M466 136L446 156" stroke="#F8E3B9" stroke-width="1.5"/>
+    <!-- A visitor and service professional at a shared counter. -->
+    <path d="M95 301C99 253 121 223 164 222C211 222 232 255 236 301V364H95V301Z" fill="#C78065"/>
+    <path d="M127 222C128 208 130 194 129 184H199C197 198 198 211 202 224C190 245 142 246 127 222Z" fill="#B97A5E"/>
+    <path d="M123 146C123 116 140 97 165 97C192 97 208 118 205 149L202 172C200 197 185 211 165 211C145 211 129 196 126 174L123 146Z" fill="#D59676"/>
+    <path d="M122 154C111 134 116 104 132 94C143 82 157 83 166 87C183 78 204 91 207 108C214 118 213 137 205 151L197 140C197 130 192 121 187 117C174 127 151 132 129 127L128 151L122 154Z" fill="#173D3E"/>
+    <path d="M149 163C154 166 158 166 162 163M177 163C182 166 186 166 190 163" stroke="#704D40" stroke-width="2" stroke-linecap="round"/>
+    <path d="M157 182C162 187 170 187 175 182" stroke="#965947" stroke-width="2" stroke-linecap="round"/>
+    <path d="M95 303C100 277 111 259 130 252L161 286L198 253C218 262 230 280 235 303" fill="#D59579"/>
+    <path d="M115 302L162 337L210 302" stroke="#AD6A54" stroke-width="2" stroke-linecap="round"/>
+    <path d="M332 223C331 210 331 197 333 185H398C396 200 399 214 403 224C390 245 345 245 332 223Z" fill="#B87556"/>
+    <path d="M329 143C329 113 346 96 367 96C391 96 407 113 406 143L403 170C401 195 386 209 367 209C348 209 333 195 331 172L329 143Z" fill="#C98B69"/>
+    <path d="M327 151C315 131 318 105 334 95C341 79 360 78 372 83C386 79 405 90 407 105C415 117 415 138 405 153L398 143L397 123C381 124 361 116 350 108C345 120 337 127 331 130L334 151H327Z" fill="#173D3E"/>
+    <path d="M348 162C352 165 357 165 361 162M376 162C380 165 385 165 389 162" stroke="#704D40" stroke-width="2" stroke-linecap="round"/>
+    <path d="M359 181C364 185 371 185 376 181" stroke="#965947" stroke-width="2" stroke-linecap="round"/>
+    <path d="M296 307C302 253 324 222 367 222C410 222 432 253 438 307V365H296V307Z" fill="#286D67"/>
+    <path d="M344 226L367 250L389 226" fill="#F4F6EA"/>
+    <path d="M323 264C328 284 337 301 352 310M411 264C407 283 398 300 383 309" stroke="#1D5855" stroke-width="2" stroke-linecap="round"/>
+    <!-- Monitor, paperwork, and the counter. -->
+    <rect x="224" y="229" width="115" height="78" rx="7" fill="#123F45"/>
+    <rect x="230" y="235" width="103" height="65" rx="3" fill="#E7F2EA"/>
+    <path d="M247 253H290M247 263H314M247 273H303" stroke="#A2C6B7" stroke-width="4" stroke-linecap="round"/>
+    <path d="M281 307V320M263 321H299" stroke="#123F45" stroke-width="5" stroke-linecap="round"/>
+    <path d="M74 323H477L490 352H61L74 323Z" fill="#EABF7B"/>
+    <path d="M62 351H490V386H62V351Z" fill="#C99158"/>
+    <path d="M196 317H244L250 323H190L196 317Z" fill="#F8F5E8"/>
+    <path d="M366 313H405L410 320H361L366 313Z" fill="#F8F5E8"/>
+    <path d="M39 388H521" stroke="#779D8D" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="104" cy="191" r="3" fill="#A4C9B6"/><circle cx="446" cy="241" r="4" fill="#A4C9B6"/>
+  </svg>
+  <div class="scene-bottom"><span class="scene-number">01 <i></i> 03</span><span>{ta ? 'ஒவ்வொரு படியிலும் துணையாக' : 'A LITTLE HELP, EVERY STEP OF THE WAY'}</span><span class="scene-star">✳</span></div>
+  <div class="scene-note"><span class="scene-note-icon">✓</span><span><strong>{ta ? 'உங்களுக்காக இங்கே' : 'People helping people'}</strong><small>{ta ? 'தனிப்பட்ட வழிகாட்டுதல்' : 'Personal guidance, made simple'}</small></span></div>
+</div>
