@@ -1,0 +1,23 @@
+---
+import { categories } from '../data';
+const { ta = false } = Astro.props;
+const prefix = ta ? '/ta' : '';
+---
+<section class="search-section"><div class="wrap"><div class="search-box"><div class="search-heading"><div><span class="eyebrow">{ta ? 'சேவைகளைக் கண்டறியுங்கள்' : 'FIND THE RIGHT SERVICE'}</span><h2>{ta ? 'உங்களுக்கு என்ன சேவை தேவை?' : 'What service do you need?'}</h2></div><p>{ta ? 'சேவையின் பெயரைத் தேடுங்கள் அல்லது கீழே தேர்வு செய்யுங்கள்.' : 'Search by name or browse our service categories below.'}</p></div><div class="search-control"><span aria-hidden="true">⌕</span><label class="sr-only" for="service-search">{ta ? 'சேவைகளைத் தேடுங்கள்' : 'Search services'}</label><input id="service-search" type="search" placeholder={ta ? 'சான்றிதழ், ஆதார், குடும்ப அட்டை...' : 'Search certificates, Aadhaar, passport, ration card...'} autocomplete="off"/><button type="button" id="clear-search">{ta ? 'அழி' : 'Clear'}</button></div><div class="suggestions"><span>{ta ? 'பிரபலமானவை:' : 'Popular:'}</span>{(ta ? ['வருமானம்','சாதி','ஆதார்','பான்','குடும்ப அட்டை','பட்டா'] : ['Income','Community','Aadhaar','PAN','Passport','Ration card','Patta']).map(s=><button type="button" data-query={s}>{s}</button>)}</div><div id="search-results" class="search-results" aria-live="polite" hidden>{categories.map(c=><a class="search-result" href={`${prefix}/services/${c.slug}/`} data-search={`${c.en} ${c.ta} ${c.items.join(' ')} ${c.itemsTa.join(' ')} ${c.aliases}`.toLowerCase()}><strong>{ta ? c.ta : c.en}</strong><span>{ta ? c.itemsTa.join(' · ') : c.items.join(' · ')}</span></a>)}<p id="no-results" hidden>{ta ? 'சேவை கிடைக்கவில்லை. எங்களைத் தொடர்புகொள்ளவும்.' : 'No matching service found. Please contact us for help.'}</p></div></div></div></section>
+<script>
+const input=document.querySelector<HTMLInputElement>('#service-search');
+const results=document.querySelector<HTMLElement>('#search-results');
+const links=[...document.querySelectorAll<HTMLElement>('.search-result')];
+const chips=[...document.querySelectorAll<HTMLButtonElement>('[data-query]')];
+function search(){
+  if(!input||!results)return;
+  const q=input.value.trim().toLowerCase(); results.hidden=!q; let count=0;
+  links.forEach(link=>{const match=!!q && (link.dataset.search||'').includes(q);link.hidden=!match;if(match)count++;});
+  const empty=document.querySelector<HTMLElement>('#no-results');if(empty)empty.hidden=count>0;
+  chips.forEach(chip=>chip.setAttribute('aria-pressed',String(chip.dataset.query?.toLowerCase()===q)));
+}
+input?.addEventListener('input',search);
+input?.addEventListener('keydown',event=>{if(event.key==='ArrowDown'){const first=links.find(link=>!link.hidden);if(first){event.preventDefault();first.focus();}}if(event.key==='Escape'){input.value='';search();}});
+document.querySelector('#clear-search')?.addEventListener('click',()=>{if(input){input.value='';search();input.focus();}});
+chips.forEach(chip=>{chip.setAttribute('aria-pressed','false');chip.addEventListener('click',()=>{if(input){input.value=chip.dataset.query||'';search();input.focus();}});});
+</script>
